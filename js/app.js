@@ -443,3 +443,58 @@ Object.values(parts).forEach(p => houseGroup.add(p.group));
   // Left wall windows
   createWindow(-hw - H.wallT / 2 - 0.01, wy, -1.5, Math.PI / 2);
   createWindow(-hw - H.wallT / 2 - 0.01, wy, 2.0, Math.PI / 2);
+
+  // Right wall windows
+  createWindow(hw + H.wallT / 2 + 0.01, wy, -1.5, -Math.PI / 2);
+  createWindow(hw + H.wallT / 2 + 0.01, wy, 2.0, -Math.PI / 2);
+
+  // Back wall window
+  createWindow(0, wy, -hd - H.wallT / 2 - 0.01, Math.PI);
+})();
+
+
+/* ── 5. Roof ────────────────────────────────────────────────── */
+(function buildRoof() {
+  const g = parts.roof;
+  const hw = H.w / 2 + H.roofOver;
+  const hd = H.d / 2 + H.roofOver;
+  const roofBase = H.foundH + 0.6 + H.wallH;
+  const roofLen = Math.sqrt((hw) ** 2 + H.roofRise ** 2);
+  const roofAngle = Math.atan2(H.roofRise, hw);
+
+  // Left slope
+  const leftRoof = boxCentered(roofLen + 0.3, 0.12, H.d + H.roofOver * 2 + 0.4, matRoof);
+  leftRoof.position.set(-hw / 2, roofBase + H.roofRise / 2, 0);
+  leftRoof.rotation.z = roofAngle;
+  g.group.add(leftRoof); g.meshes.push(leftRoof);
+
+  // Right slope
+  const rightRoof = boxCentered(roofLen + 0.3, 0.12, H.d + H.roofOver * 2 + 0.4, matRoof);
+  rightRoof.position.set(hw / 2, roofBase + H.roofRise / 2, 0);
+  rightRoof.rotation.z = -roofAngle;
+  g.group.add(rightRoof); g.meshes.push(rightRoof);
+
+  // Gable triangles (front & back)
+  const gableShape = new THREE.Shape();
+  gableShape.moveTo(-hw, 0);
+  gableShape.lineTo(0, H.roofRise);
+  gableShape.lineTo(hw, 0);
+  gableShape.lineTo(-hw, 0);
+
+  const gableGeo = new THREE.ExtrudeGeometry(gableShape, { depth: H.wallT, bevelEnabled: false });
+  const frontGable = new THREE.Mesh(gableGeo, matWallBase.clone());
+  frontGable.position.set(0, roofBase, hd - H.roofOver);
+  frontGable.castShadow = true;
+  g.group.add(frontGable); g.meshes.push(frontGable);
+  parts.walls.materials.push(frontGable.material);
+
+  const backGable = new THREE.Mesh(gableGeo.clone(), matWallBase.clone());
+  backGable.position.set(0, roofBase, -hd + H.roofOver - H.wallT);
+  backGable.castShadow = true;
+  g.group.add(backGable); g.meshes.push(backGable);
+  parts.walls.materials.push(backGable.material);
+
+  // Ridge beam
+  const ridge = boxCentered(0.1, 0.1, H.d + H.roofOver * 2 + 0.4, matWoodDark);
+  ridge.position.set(0, roofBase + H.roofRise + 0.06, 0);
+  g.group.add(ridge); g.meshes.push(ridge);
