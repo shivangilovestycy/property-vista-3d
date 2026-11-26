@@ -335,3 +335,52 @@ ul { list-style: none; }
   display: flex;
   min-height: 100vh;
 }
+.quiz-3d-area {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 32px;
+}
+.quiz-3d-label {
+  background: rgba(26,26,26,0.6);
+  backdrop-filter: blur(12px);
+  padding: 10px 24px;
+  border-radius: 100px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.quiz-3d-label span {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 1px;
+}
+
+.quiz-panel {
+  width: 45vw;
+  min-width: 380px;
+  background: var(--white);
+  padding: 60px 48px;
+  overflow-y: auto;
+  max-height: 100vh;
+  position: sticky;
+  top: 0;
+  box-shadow: -8px 0 32px rgba(0,0,0,0.08);
+}
+.quiz-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--salmon);
+  margin-bottom: 12px;
+}
+.quiz-title {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--black);
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+.quiz-desc {
