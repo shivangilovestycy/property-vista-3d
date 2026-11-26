@@ -1,0 +1,48 @@
+/* ═══════════════════════════════════════════════════════════════
+   PropertyVista — Premium 3D Property Showcase
+   Color Palette: Warm White, Cream, Salmon, Black, Café, Royal Blue
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --bg:           #FFF8F0;
+  --cream:        #FFFDD0;
+  --salmon:       #FA8072;
+  --black:        #1A1A1A;
+  --cafe:         #6F4E37;
+  --cafe-light:   #A0785C;
+  --royal-blue:   #4169E1;
+  --interior:     #FFE4C4;
+  --white:        #FFFFFF;
+  --glass:        rgba(255,255,255,0.08);
+  --text-primary: #1A1A1A;
+  --text-muted:   #6B6B6B;
+  --shadow-sm:    0 2px 8px rgba(0,0,0,0.08);
+  --shadow-md:    0 8px 32px rgba(0,0,0,0.12);
+  --shadow-lg:    0 16px 64px rgba(0,0,0,0.18);
+  --radius:       8px;
+  --radius-lg:    16px;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --transition:   0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ── Reset ──────────────────────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: auto; /* GSAP handles scroll */ }
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: var(--bg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* ── Loader ─────────────────────────────────────────────────── */
+#loader {
+  position: fixed; inset: 0;
+  z-index: 9999;
+  background: var(--black);
