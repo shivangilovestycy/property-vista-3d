@@ -1055,3 +1055,59 @@ function showResults() {
     `<li><span>${a.question}</span> <strong>${a.answer}</strong></li>`
   ).join('');
 
+  // Save to localStorage
+  const existing = JSON.parse(localStorage.getItem(QUIZ_STORAGE_KEY) || '[]');
+  existing.push({ timestamp: new Date().toISOString(), answers });
+  localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify(existing));
+}
+
+document.getElementById('quiz-restart')?.addEventListener('click', () => {
+  currentQ = 0;
+  answers.length = 0;
+  quizResults.classList.add('hidden');
+  quizContainer.classList.remove('hidden');
+
+  // Hide furniture
+  Object.values(parts.furniture.items).forEach(item => {
+    gsap.to(item.scale, { x: 0, y: 0, z: 0, duration: 0.4 });
+  });
+
+  renderQuiz();
+});
+
+// Initialize quiz
+renderQuiz();
+
+
+/* ═══════════════════════════════════════════════════════════════
+ * ANIMATION LOOP
+ * ═══════════════════════════════════════════════════════════════ */
+function onResize() {
+  const w = canvas.classList.contains('split-view') ? window.innerWidth * 0.55 : window.innerWidth;
+  const h = window.innerHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+}
+window.addEventListener('resize', onResize);
+
+// Observe canvas class changes for split view resize
+const resizeObserver = new MutationObserver(() => onResize());
+resizeObserver.observe(canvas, { attributes: true, attributeFilter: ['class'] });
+
+function animate() {
+  requestAnimationFrame(animate);
+  camera.lookAt(cameraTarget);
+  renderer.render(scene, camera);
+}
+animate();
+
+
+/* ═══════════════════════════════════════════════════════════════
+ * LOADER
+ * ═══════════════════════════════════════════════════════════════ */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 2200);
+});
