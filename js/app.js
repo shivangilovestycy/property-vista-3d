@@ -944,3 +944,58 @@ const QUIZ_STORAGE_KEY = 'propertyvista-quiz-responses';
 
 const quizQuestions = [
   {
+    id: 1,
+    question: 'What is your budget?',
+    options: ['Under $200K', '$200K – $500K', '$500K – $1M', 'Above $1M'],
+    furnitureKey: 'sofa',
+    furnitureLabel: 'Living-room sofa',
+  },
+  {
+    id: 2,
+    question: 'What type of house do you want?',
+    options: ['Modern Apartment', 'Classic Villa', 'Cozy Townhouse', 'Luxury Penthouse'],
+    furnitureKey: 'bed',
+    furnitureLabel: 'Bedroom bed',
+  },
+  {
+    id: 3,
+    question: 'How many floors do you want?',
+    options: ['1 Floor (Single Story)', '2 Floors (Double Story)', '3 Floors (Triplex)', 'Custom Multi-Level'],
+    furnitureKey: 'kitchen',
+    furnitureLabel: 'Kitchen counter & sink',
+  },
+  {
+    id: 4,
+    question: "What's your preferred location?",
+    options: ['Urban Downtown', 'Suburban Neighborhood', 'Countryside Retreat', 'Beachfront Property'],
+    furnitureKey: 'dining',
+    furnitureLabel: 'Dining table & chairs',
+  },
+  {
+    id: 5,
+    question: 'What interior style appeals to you most?',
+    options: ['Modern Minimalist', 'Classic Elegant', 'Rustic Charm', 'Contemporary Bold'],
+    furnitureKey: 'bath',
+    furnitureLabel: 'Bathroom fixtures',
+  },
+];
+
+let currentQ = 0;
+const answers = [];
+const quizContainer = document.getElementById('quiz-container');
+const quizResults   = document.getElementById('quiz-results');
+const resultsList   = document.getElementById('results-list');
+
+function renderQuiz() {
+  quizContainer.innerHTML = '';
+
+  // Progress dots
+  const prog = document.createElement('div');
+  prog.className = 'quiz-progress';
+  quizQuestions.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'quiz-progress-dot';
+    if (i < currentQ) dot.classList.add('completed');
+    if (i === currentQ) dot.classList.add('active');
+    prog.appendChild(dot);
+  });
