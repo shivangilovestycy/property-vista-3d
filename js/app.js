@@ -999,3 +999,59 @@ function renderQuiz() {
     if (i === currentQ) dot.classList.add('active');
     prog.appendChild(dot);
   });
+  quizContainer.appendChild(prog);
+
+  if (currentQ >= quizQuestions.length) {
+    showResults();
+    return;
+  }
+
+  const q = quizQuestions[currentQ];
+  const div = document.createElement('div');
+  div.className = 'quiz-question';
+
+  div.innerHTML = `
+    <p class="quiz-q-number">Question ${q.id} of ${quizQuestions.length}</p>
+    <h4>${q.question}</h4>
+    <div class="quiz-options">
+      ${q.options.map(opt => `<button class="quiz-option" data-answer="${opt}">${opt}</button>`).join('')}
+    </div>
+  `;
+
+  quizContainer.appendChild(div);
+
+  div.querySelectorAll('.quiz-option').forEach(btn => {
+    btn.addEventListener('click', () => handleAnswer(btn.dataset.answer, q));
+  });
+}
+
+function handleAnswer(answer, q) {
+  answers.push({ questionId: q.id, question: q.question, answer });
+
+  // Add furniture
+  const fItem = parts.furniture.items[q.furnitureKey];
+  if (fItem) {
+    gsap.to(fItem.scale, { x: 1, y: 1, z: 1, duration: 0.6, ease: 'back.out(1.5)' });
+
+    // Gently move camera to look at the new furniture
+    gsap.to(cameraTarget, {
+      x: fItem.position.x,
+      y: fItem.position.y + 0.5,
+      z: fItem.position.z,
+      duration: 0.8,
+      ease: 'power2.inOut',
+    });
+  }
+
+  currentQ++;
+  setTimeout(renderQuiz, 300);
+}
+
+function showResults() {
+  quizContainer.classList.add('hidden');
+  quizResults.classList.remove('hidden');
+
+  resultsList.innerHTML = answers.map(a =>
+    `<li><span>${a.question}</span> <strong>${a.answer}</strong></li>`
+  ).join('');
+
