@@ -498,3 +498,59 @@ Object.values(parts).forEach(p => houseGroup.add(p.group));
   const ridge = boxCentered(0.1, 0.1, H.d + H.roofOver * 2 + 0.4, matWoodDark);
   ridge.position.set(0, roofBase + H.roofRise + 0.06, 0);
   g.group.add(ridge); g.meshes.push(ridge);
+
+  // Chimney
+  const chimney = box(0.6, 1.5, 0.6, matBrick);
+  chimney.position.set(hw / 2 - 1, roofBase + H.roofRise * 0.4, -1);
+  g.group.add(chimney); g.meshes.push(chimney);
+
+  // Start invisible
+  g.meshes.forEach(m => { m.scale.set(0, 0, 0); });
+})();
+
+
+/* ── 6. Interior ────────────────────────────────────────────── */
+(function buildInterior() {
+  const g = parts.interior;
+  const hw = H.w / 2 - H.wallT;
+  const hd = H.d / 2 - H.wallT;
+  const baseY = H.foundH + 0.6;
+
+  // Floor
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(H.w, H.d),
+    matFloor
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = baseY + 0.01;
+  floor.receiveShadow = true;
+  g.group.add(floor); g.meshes.push(floor);
+
+  // Divider wall (separates living room from bedroom)
+  const divider = box(H.wallT, H.wallH * 0.9, H.d * 0.4, matInterior);
+  divider.position.set(1, baseY, -hd + H.d * 0.2);
+  g.group.add(divider); g.meshes.push(divider);
+
+  // Kitchen back wall section
+  const kitchenWall = box(H.d * 0.35, H.wallH * 0.9, H.wallT, matInterior);
+  kitchenWall.position.set(-hw + H.d * 0.175, baseY, -0.5);
+  g.group.add(kitchenWall); g.meshes.push(kitchenWall);
+
+  // Start invisible
+  g.meshes.forEach(m => { m.visible = false; });
+})();
+
+
+/* ── 7. Furniture (quiz-driven) ─────────────────────────────── */
+(function buildFurniture() {
+  const g = parts.furniture;
+  const baseY = H.foundH + 0.6;
+  const hw = H.w / 2 - H.wallT;
+  const hd = H.d / 2 - H.wallT;
+
+  // Sofa (living room — front-left area)
+  const sofaGroup = new THREE.Group();
+  const sofaMat = new THREE.MeshStandardMaterial({ color: 0x8B4513, roughness: 0.8 });
+  const sofaCushion = new THREE.MeshStandardMaterial({ color: C.salmon, roughness: 0.9 });
+  // Base
+  const sofaBase = boxCentered(2.0, 0.35, 0.8, sofaMat);
