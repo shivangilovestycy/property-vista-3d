@@ -888,3 +888,59 @@ gsap.to({}, {
     onEnter: () => {
       // Restore wall opacity
       parts.walls.meshes.forEach(m => {
+        if (m.material) { m.material.opacity = 1; m.material.transparent = false; }
+      });
+      parts.roof.meshes.forEach(m => {
+        if (m.material) { m.material.opacity = 1; m.material.transparent = false; }
+      });
+    }
+  },
+  duration: 1,
+  onUpdate: function () {
+    const p = this.progress();
+    // Smooth pull-back to top-down view
+    camera.position.x = THREE.MathUtils.lerp(0, 0, p);
+    camera.position.y = THREE.MathUtils.lerp(3, 28, p);
+    camera.position.z = THREE.MathUtils.lerp(0, 2, p);
+    cameraTarget.set(0, 0, 0);
+  }
+});
+
+
+/* ── Quiz Section — position camera inside house ───────────── */
+ScrollTrigger.create({
+  trigger: '#quiz-section',
+  start: 'top 80%',
+  onEnter: () => {
+    canvas.classList.add('split-view');
+    // Interior visible
+    parts.interior.meshes.forEach(m => { m.visible = true; });
+    parts.walls.meshes.forEach(m => {
+      if (m.material) { m.material.transparent = true; m.material.opacity = 0.2; }
+    });
+    parts.roof.meshes.forEach(m => {
+      if (m.material) { m.material.transparent = true; m.material.opacity = 0.15; }
+    });
+    // Position camera inside
+    gsap.to(camera.position, { x: -1, y: H.foundH + 0.6 + 2, z: 2, duration: 1.2, ease: 'power2.inOut' });
+    gsap.to(cameraTarget, { x: 2, y: H.foundH + 0.6 + 1.5, z: -1, duration: 1.2, ease: 'power2.inOut' });
+  },
+  onLeaveBack: () => {
+    canvas.classList.remove('split-view');
+    parts.walls.meshes.forEach(m => {
+      if (m.material) { m.material.opacity = 1; m.material.transparent = false; }
+    });
+    parts.roof.meshes.forEach(m => {
+      if (m.material) { m.material.opacity = 1; m.material.transparent = false; }
+    });
+  }
+});
+
+
+/* ═══════════════════════════════════════════════════════════════
+ * QUIZ SYSTEM
+ * ═══════════════════════════════════════════════════════════════ */
+const QUIZ_STORAGE_KEY = 'propertyvista-quiz-responses';
+
+const quizQuestions = [
+  {
