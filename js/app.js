@@ -554,3 +554,59 @@ Object.values(parts).forEach(p => houseGroup.add(p.group));
   const sofaCushion = new THREE.MeshStandardMaterial({ color: C.salmon, roughness: 0.9 });
   // Base
   const sofaBase = boxCentered(2.0, 0.35, 0.8, sofaMat);
+  sofaBase.position.set(0, 0.175, 0);
+  sofaGroup.add(sofaBase);
+  // Back
+  const sofaBack = boxCentered(2.0, 0.5, 0.15, sofaMat);
+  sofaBack.position.set(0, 0.6, -0.325);
+  sofaGroup.add(sofaBack);
+  // Cushions
+  const c1 = boxCentered(0.9, 0.12, 0.6, sofaCushion);
+  c1.position.set(-0.47, 0.41, 0.05);
+  sofaGroup.add(c1);
+  const c2 = boxCentered(0.9, 0.12, 0.6, sofaCushion);
+  c2.position.set(0.47, 0.41, 0.05);
+  sofaGroup.add(c2);
+  // Arm rests
+  const armL = boxCentered(0.12, 0.4, 0.8, sofaMat);
+  armL.position.set(-1.06, 0.35, 0);
+  sofaGroup.add(armL);
+  const armR = boxCentered(0.12, 0.4, 0.8, sofaMat);
+  armR.position.set(1.06, 0.35, 0);
+  sofaGroup.add(armR);
+
+  sofaGroup.position.set(-2.5, baseY, 2);
+  sofaGroup.rotation.y = Math.PI;
+  sofaGroup.scale.set(0, 0, 0);
+  g.group.add(sofaGroup);
+  g.items.sofa = sofaGroup;
+
+  // Bed (bedroom — back-right area)
+  const bedGroup = new THREE.Group();
+  const bedFrame = new THREE.MeshStandardMaterial({ color: C.woodDark, roughness: 0.7 });
+  const bedSheet = new THREE.MeshStandardMaterial({ color: C.cream, roughness: 0.9 });
+  const bedPillow = new THREE.MeshStandardMaterial({ color: C.white, roughness: 0.95 });
+
+  const frame = boxCentered(1.8, 0.3, 2.2, bedFrame);
+  frame.position.set(0, 0.15, 0);
+  bedGroup.add(frame);
+  const mattress = boxCentered(1.7, 0.2, 2.1, bedSheet);
+  mattress.position.set(0, 0.4, 0);
+  bedGroup.add(mattress);
+  const headboard = boxCentered(1.8, 0.8, 0.08, bedFrame);
+  headboard.position.set(0, 0.7, -1.04);
+  bedGroup.add(headboard);
+  const pil1 = boxCentered(0.5, 0.1, 0.35, bedPillow);
+  pil1.position.set(-0.35, 0.55, -0.7);
+  bedGroup.add(pil1);
+  const pil2 = boxCentered(0.5, 0.1, 0.35, bedPillow);
+  pil2.position.set(0.35, 0.55, -0.7);
+  bedGroup.add(pil2);
+
+  bedGroup.position.set(3.5, baseY, -2);
+  bedGroup.scale.set(0, 0, 0);
+  g.group.add(bedGroup);
+  g.items.bed = bedGroup;
+
+  // Kitchen counter (back-left area)
+  const kitchenGroup = new THREE.Group();
