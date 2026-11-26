@@ -528,3 +528,52 @@ ul { list-style: none; }
   text-transform: uppercase;
   color: rgba(255,255,255,0.3);
   margin-bottom: 16px;
+}
+.footer-col li {
+  margin-bottom: 10px;
+}
+.footer-col a {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.65);
+  transition: color 0.25s ease;
+}
+.footer-col a:hover { color: var(--salmon); }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.footer-bottom p {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.3);
+}
+.admin-link {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.2);
+  transition: color 0.25s ease;
+}
+.admin-link:hover { color: var(--salmon); }
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  #hero-section { padding: 60px 24px; }
+  .hero-title { font-size: 2.5rem; }
+  .hero-subtitle { font-size: 0.95rem; }
+  .btn-premium, .btn-outline { padding: 14px 28px; font-size: 0.8rem; }
+  .scroll-cue { left: 24px; }
+  #phase-overlay { left: 24px; bottom: 24px; }
+  .phase-badge { padding: 10px 20px; }
+  .showcase-card { padding: 32px; margin-right: 0; }
+  #helicopter-section, #interior-section { padding: 0 24px; }
+  .quiz-layout { flex-direction: column; }
+  .quiz-panel { width: 100%; min-width: auto; max-height: none; position: relative; }
+  .quiz-3d-area { min-height: 50vh; }
+  #three-canvas.split-view { width: 100vw; }
+  #site-footer { padding: 48px 24px 32px; }
+  .footer-links { gap: 40px; }
+}
