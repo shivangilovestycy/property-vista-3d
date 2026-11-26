@@ -276,3 +276,58 @@ Object.values(parts).forEach(p => houseGroup.add(p.group));
   g.meshes.forEach(m => { m.scale.set(0, 0, 0); });
 })();
 
+
+/* ── 2. Walls ───────────────────────────────────────────────── */
+(function buildWalls() {
+  const g = parts.walls;
+  const hw = H.w / 2, hd = H.d / 2;
+  const baseY = H.foundH + 0.6;   // above foundation bricks
+
+  // Clone material for each wall so paint can be applied individually
+  function wallMat() {
+    const m = matWallBase.clone();
+    m.map = brickTex.clone();
+    m.map.wrapS = m.map.wrapT = THREE.RepeatWrapping;
+    g.materials.push(m);
+    return m;
+  }
+
+  // ── Front wall (z = +hd) ──
+  // Left of door
+  const frontL = box(hw - H.doorW / 2, H.wallH, H.wallT, wallMat());
+  frontL.position.set(-(hw - (hw - H.doorW / 2) / 2), baseY, hd);
+  g.group.add(frontL); g.meshes.push(frontL);
+
+  // Right of door
+  const frontR = box(hw - H.doorW / 2, H.wallH, H.wallT, wallMat());
+  frontR.position.set(hw - (hw - H.doorW / 2) / 2, baseY, hd);
+  g.group.add(frontR); g.meshes.push(frontR);
+
+  // Above door
+  const frontAbove = box(H.doorW + 0.2, H.wallH - H.doorH, H.wallT, wallMat());
+  frontAbove.position.set(0, baseY + H.doorH, hd);
+  g.group.add(frontAbove); g.meshes.push(frontAbove);
+
+  // ── Back wall (z = -hd) ── (solid)
+  const back = box(H.w, H.wallH, H.wallT, wallMat());
+  back.position.set(0, baseY, -hd);
+  g.group.add(back); g.meshes.push(back);
+
+  // ── Left wall (x = -hw) ──
+  const left = box(H.wallT, H.wallH, H.d, wallMat());
+  left.position.set(-hw, baseY, 0);
+  g.group.add(left); g.meshes.push(left);
+
+  // ── Right wall (x = +hw) ──
+  const right = box(H.wallT, H.wallH, H.d, wallMat());
+  right.position.set(hw, baseY, 0);
+  g.group.add(right); g.meshes.push(right);
+
+  // Start collapsed
+  g.meshes.forEach(m => { m.scale.y = 0; });
+})();
+
+
+/* ── 3. Doors ───────────────────────────────────────────────── */
+(function buildDoors() {
+  const g = parts.doors;
