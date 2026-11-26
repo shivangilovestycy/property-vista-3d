@@ -832,3 +832,59 @@ gsap.to({}, {
   }
 });
 
+
+/* ── Interior 360° View ────────────────────────────────────────
+ * Camera moves inside and rotates to show all rooms.
+ * ──────────────────────────────────────────────────────────── */
+gsap.to({}, {
+  scrollTrigger: {
+    trigger: '#interior-section',
+    start: 'top top',
+    end: 'bottom bottom',
+    scrub: 1.5,
+    onEnter: () => {
+      parts.interior.meshes.forEach(m => { m.visible = true; });
+      // Make exterior walls slightly transparent for interior view
+      parts.walls.meshes.forEach(m => {
+        if (m.material) { m.material.transparent = true; m.material.opacity = 0.25; }
+      });
+      parts.roof.meshes.forEach(m => {
+        if (m.material) { m.material.transparent = true; m.material.opacity = 0.2; }
+      });
+    },
+    onLeaveBack: () => {
+      parts.walls.meshes.forEach(m => {
+        if (m.material) { m.material.opacity = 1; m.material.transparent = false; }
+      });
+      parts.roof.meshes.forEach(m => {
+        if (m.material) { m.material.opacity = 1; m.material.transparent = false; }
+      });
+    }
+  },
+  duration: 1,
+  onUpdate: function () {
+    const p = this.progress();
+    const angle = p * Math.PI * 2;
+    const radius = 3;
+    camera.position.x = Math.sin(angle) * radius * 0.5;
+    camera.position.z = Math.cos(angle) * radius * 0.5;
+    camera.position.y = H.foundH + 0.6 + 1.6;
+    cameraTarget.set(
+      Math.sin(angle + Math.PI * 0.3) * 4,
+      H.foundH + 0.6 + 1.5,
+      Math.cos(angle + Math.PI * 0.3) * 4
+    );
+  }
+});
+
+
+/* ── Pull-back / Return to top-down ────────────────────────── */
+gsap.to({}, {
+  scrollTrigger: {
+    trigger: '#pullback-section',
+    start: 'top top',
+    end: 'bottom bottom',
+    scrub: 1,
+    onEnter: () => {
+      // Restore wall opacity
+      parts.walls.meshes.forEach(m => {
