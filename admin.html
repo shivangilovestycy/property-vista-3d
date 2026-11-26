@@ -28,3 +28,33 @@
     }
     .admin-header {
       display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 40px; flex-wrap: wrap; gap: 16px;
+    }
+    .admin-header h1 {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    .admin-header a {
+      font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--cafe); text-decoration: none;
+      transition: color 0.25s;
+    }
+    .admin-header a:hover { color: var(--salmon); }
+
+    .stats {
+      display: flex; gap: 24px; margin-bottom: 40px; flex-wrap: wrap;
+    }
+    .stat-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 24px 32px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      min-width: 180px;
+    }
+    .stat-card .stat-number {
+      font-family: var(--font-heading);
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--royal-blue);
+    }
