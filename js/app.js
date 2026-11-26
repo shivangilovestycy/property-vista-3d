@@ -777,3 +777,58 @@ tl.call(() => setPhase(5, 'Applying the Paint'), [], 0.72);
 
 // Camera: pull back for full view
 tl.to(camera.position, { x: 18, y: 12, z: 18, duration: 0.16, ease: 'power2.inOut' }, 0.72);
+tl.to(cameraTarget, { x: 0, y: 2, z: 0, duration: 0.16 }, 0.72);
+
+// Paint transition — lerp wall materials to royal blue
+const paintTarget = new THREE.Color(C.royalBlue);
+const brickColor  = new THREE.Color(C.brick);
+
+tl.to({}, {
+  duration: 0.12,
+  onUpdate: function () {
+    const p = this.progress();
+    parts.walls.materials.forEach(mat => {
+      mat.color.copy(brickColor).lerp(paintTarget, p);
+      mat.map = null;
+      mat.roughness = 0.82 - p * 0.45;
+      mat.metalness = p * 0.05;
+      mat.needsUpdate = true;
+    });
+  }
+}, 0.74);
+
+// ── Roof appears at end of construction (0.88 – 1.0) ─────────
+tl.call(() => setPhase('✓', 'Construction Complete'), [], 0.88);
+
+// Camera: elevated angle
+tl.to(camera.position, { x: 10, y: 16, z: 14, duration: 0.12, ease: 'power2.inOut' }, 0.88);
+tl.to(cameraTarget, { x: 0, y: 3, z: 0, duration: 0.12 }, 0.88);
+
+// Roof pieces descend
+parts.roof.meshes.forEach((m, i) => {
+  tl.to(m.scale, { x: 1, y: 1, z: 1, duration: 0.03, ease: 'back.out(1.3)' }, 0.90 + i * 0.015);
+});
+
+
+/* ── Helicopter View ───────────────────────────────────────────
+ * Camera orbits 360° around the completed house.
+ * ──────────────────────────────────────────────────────────── */
+gsap.to({}, {
+  scrollTrigger: {
+    trigger: '#helicopter-section',
+    start: 'top top',
+    end: 'bottom bottom',
+    scrub: 1.5,
+  },
+  duration: 1,
+  onUpdate: function () {
+    const p = this.progress();
+    const angle = p * Math.PI * 2;
+    const radius = 22;
+    camera.position.x = Math.sin(angle) * radius;
+    camera.position.z = Math.cos(angle) * radius;
+    camera.position.y = 14 + Math.sin(p * Math.PI) * 4;
+    cameraTarget.set(0, 2, 0);
+  }
+});
+
