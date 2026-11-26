@@ -150,3 +150,33 @@
 
       // Stats
       statsEl.innerHTML = `
+        <div class="stat-card">
+          <div class="stat-number">${responses.length}</div>
+          <div class="stat-label">Total Responses</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">${responses.length > 0 ? new Date(responses[responses.length-1].timestamp).toLocaleDateString() : '—'}</div>
+          <div class="stat-label">Latest Response</div>
+        </div>
+      `;
+
+      if (responses.length === 0) {
+        tableEl.innerHTML = `
+          <div class="empty-state">
+            <h2>No Responses Yet</h2>
+            <p>Quiz responses from visitors will appear here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      let rows = '';
+      responses.forEach((resp, idx) => {
+        const time = new Date(resp.timestamp).toLocaleString();
+        const answerHtml = resp.answers.map(a =>
+          `<li><span>${a.question}</span> <span>${a.answer}</span></li>`
+        ).join('');
+        rows += `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${time}</td>
