@@ -89,3 +89,33 @@
       font-size: 0.88rem;
       border-bottom: 1px solid #F0EDE8;
       vertical-align: top;
+    }
+    .responses-table tr:last-child td { border-bottom: none; }
+    .responses-table tr:hover td { background: #FEFCF8; }
+
+    .answer-list { list-style: none; }
+    .answer-list li {
+      display: flex; justify-content: space-between; gap: 12px;
+      padding: 4px 0; font-size: 0.85rem;
+    }
+    .answer-list li span:first-child { color: #888; }
+    .answer-list li span:last-child { font-weight: 600; color: var(--cafe); }
+
+    .empty-state {
+      text-align: center; padding: 80px 24px; color: #AAA;
+    }
+    .empty-state h2 { font-family: var(--font-heading); margin-bottom: 8px; color: #888; }
+
+    .clear-btn {
+      display: inline-block;
+      margin-top: 24px;
+      background: var(--salmon);
+      color: var(--white);
+      padding: 10px 28px;
+      border: none; border-radius: 6px;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
