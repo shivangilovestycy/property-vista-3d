@@ -480,3 +480,51 @@ ul { list-style: none; }
 }
 .quiz-results li {
   padding: 12px 0;
+  border-bottom: 1px solid #EEE;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+.quiz-results li strong {
+  color: var(--cafe);
+}
+
+.hidden { display: none !important; }
+
+/* ── Footer ─────────────────────────────────────────────────── */
+#site-footer {
+  background: var(--black);
+  color: var(--white);
+  padding: 80px 60px 40px;
+  position: relative;
+  z-index: 10;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.footer-brand {
+  margin-bottom: 48px;
+}
+.footer-logo {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.footer-tagline {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.4);
+}
+.footer-links {
+  display: flex; gap: 80px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+.footer-col h4 {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 16px;
