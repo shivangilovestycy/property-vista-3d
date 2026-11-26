@@ -18,3 +18,23 @@
   <script type="importmap">
   {
     "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ═══════════ Loading Screen ═══════════ -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+      <p class="loader-text">Constructing your experience…</p>
+    </div>
+  </div>
+
+  <!-- ═══════════ 3D Canvas (fixed background) ═══════════ -->
+  <canvas id="three-canvas"></canvas>
