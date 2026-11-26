@@ -180,3 +180,34 @@
           <tr>
             <td>${idx + 1}</td>
             <td>${time}</td>
+            <td><ul class="answer-list">${answerHtml}</ul></td>
+          </tr>
+        `;
+      });
+
+      tableEl.innerHTML = `
+        <table class="responses-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Submitted</th>
+              <th>Answers</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <button class="clear-btn" onclick="clearData()">Clear All Responses</button>
+      `;
+    }
+
+    function clearData() {
+      if (confirm('Are you sure you want to delete all quiz responses?')) {
+        localStorage.removeItem(QUIZ_STORAGE_KEY);
+        render();
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
