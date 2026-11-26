@@ -109,3 +109,58 @@ function createBrickTexture() {
     for (let col = -1; col <= cv.width / bW + 1; col++) {
       const x = col * bW + off + m / 2;
       const y = row * bH + m / 2;
+      const r = brickBase[0] + (Math.random() * 30 - 15) | 0;
+      const g = brickBase[1] + (Math.random() * 20 - 10) | 0;
+      const b = brickBase[2] + (Math.random() * 15 - 7)  | 0;
+      ctx.fillStyle = `rgb(${r},${g},${b})`;
+      ctx.fillRect(x, y, bW - m, bH - m);
+    }
+  }
+  const tex = new THREE.CanvasTexture(cv);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(3, 3);
+  return tex;
+}
+
+function createGrassTexture() {
+  const cv = document.createElement('canvas');
+  cv.width = 256; cv.height = 256;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#5A7A30';
+  ctx.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 6000; i++) {
+    const x = Math.random() * 256;
+    const y = Math.random() * 256;
+    const g = 80 + Math.random() * 60 | 0;
+    ctx.fillStyle = `rgba(${40 + Math.random()*30|0},${g},${20 + Math.random()*20|0},0.6)`;
+    ctx.fillRect(x, y, 1 + Math.random() * 2, 1);
+  }
+  const tex = new THREE.CanvasTexture(cv);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(8, 8);
+  return tex;
+}
+
+const brickTex = createBrickTexture();
+const grassTex = createGrassTexture();
+
+/* ═══════════════════════════════════════════════════════════════
+ * MATERIALS
+ * ═══════════════════════════════════════════════════════════════ */
+const matBrick = new THREE.MeshStandardMaterial({ map: brickTex, roughness: 0.85, metalness: 0.0 });
+const matConcrete = new THREE.MeshStandardMaterial({ color: C.concrete, roughness: 0.9 });
+const matWallBase = new THREE.MeshStandardMaterial({ map: brickTex.clone(), roughness: 0.82 });
+// Royal blue paint — applied during paint phase
+const matPainted = new THREE.MeshStandardMaterial({ color: C.royalBlue, roughness: 0.35, metalness: 0.05 });
+const matWood = new THREE.MeshStandardMaterial({ color: C.wood, roughness: 0.7, metalness: 0.0 });
+const matWoodDark = new THREE.MeshStandardMaterial({ color: C.woodDark, roughness: 0.65 });
+const matGlass = new THREE.MeshPhysicalMaterial({
+  color: C.glass, transparent: true, opacity: 0.35,
+  roughness: 0.05, metalness: 0.1,
+  transmission: 0.6, ior: 1.5,
+});
+const matWindowFrame = new THREE.MeshStandardMaterial({ color: C.white, roughness: 0.4, metalness: 0.1 });
+const matRoof = new THREE.MeshStandardMaterial({ color: C.slate, roughness: 0.75, metalness: 0.15 });
+const matGrass = new THREE.MeshStandardMaterial({ map: grassTex, roughness: 0.95 });
+const matInterior = new THREE.MeshStandardMaterial({ color: C.interior, roughness: 0.8 });
+const matFloor = new THREE.MeshStandardMaterial({ color: 0xD2B48C, roughness: 0.75 });
