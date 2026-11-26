@@ -387,3 +387,59 @@ Object.values(parts).forEach(p => houseGroup.add(p.group));
   const baseY = H.foundH + 0.6;
 
   function createWindow(px, py, pz, rotY) {
+    const wg = new THREE.Group();
+    wg.position.set(px, py, pz);
+    wg.rotation.y = rotY || 0;
+
+    const fT = 0.06, fW = 0.08;
+    const fw = H.winW, fh = H.winH;
+
+    // Frame pieces
+    const top = boxCentered(fw + fW * 2, fW, fT, matWindowFrame);
+    top.position.set(0, fh / 2 + fW / 2, 0);
+    wg.add(top);
+
+    const bot = boxCentered(fw + fW * 2, fW, fT, matWindowFrame);
+    bot.position.set(0, -fh / 2 - fW / 2, 0);
+    wg.add(bot);
+
+    const left = boxCentered(fW, fh, fT, matWindowFrame);
+    left.position.set(-fw / 2 - fW / 2, 0, 0);
+    wg.add(left);
+
+    const right = boxCentered(fW, fh, fT, matWindowFrame);
+    right.position.set(fw / 2 + fW / 2, 0, 0);
+    wg.add(right);
+
+    // Cross divider
+    const crossV = boxCentered(0.04, fh, fT, matWindowFrame);
+    wg.add(crossV);
+    const crossH = boxCentered(fw, 0.04, fT, matWindowFrame);
+    wg.add(crossH);
+
+    // Glass
+    const glass = boxCentered(fw, fh, 0.02, matGlass);
+    glass.position.z = -0.02;
+    wg.add(glass);
+
+    // Window sill
+    const sill = boxCentered(fw + 0.2, 0.06, 0.15, matConcrete);
+    sill.position.set(0, -fh / 2 - fW - 0.03, 0.06);
+    wg.add(sill);
+
+    g.group.add(wg);
+    g.meshes.push(wg);
+
+    wg.scale.set(0, 0, 0);
+    return wg;
+  }
+
+  const wy = baseY + H.winSill + H.winH / 2;
+
+  // Front wall windows
+  createWindow(-3.5, wy, hd + H.wallT / 2 + 0.01, 0);
+  createWindow(3.5, wy, hd + H.wallT / 2 + 0.01, 0);
+
+  // Left wall windows
+  createWindow(-hw - H.wallT / 2 - 0.01, wy, -1.5, Math.PI / 2);
+  createWindow(-hw - H.wallT / 2 - 0.01, wy, 2.0, Math.PI / 2);
