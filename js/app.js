@@ -665,3 +665,59 @@ Object.values(parts).forEach(p => houseGroup.add(p.group));
 
   // Bathroom fixtures (back-right corner)
   const bathGroup = new THREE.Group();
+  const porcelain = new THREE.MeshStandardMaterial({ color: C.white, roughness: 0.3, metalness: 0.05 });
+
+  // Bathtub
+  const tub = boxCentered(1.6, 0.5, 0.7, porcelain);
+  tub.position.set(0, 0.25, 0);
+  bathGroup.add(tub);
+  // Inner (darker = water)
+  const inner = boxCentered(1.4, 0.35, 0.55, new THREE.MeshStandardMaterial({ color: 0xD0E8F0, roughness: 0.1 }));
+  inner.position.set(0, 0.33, 0);
+  bathGroup.add(inner);
+
+  bathGroup.position.set(3.5, baseY, 1.5);
+  bathGroup.rotation.y = Math.PI / 2;
+  bathGroup.scale.set(0, 0, 0);
+  g.group.add(bathGroup);
+  g.items.bath = bathGroup;
+})();
+
+
+/* ═══════════════════════════════════════════════════════════════
+ * SCROLL ANIMATIONS — GSAP + ScrollTrigger
+ * ═══════════════════════════════════════════════════════════════ */
+gsap.registerPlugin(ScrollTrigger);
+
+// ── Phase badge helper ────────────────────────────────────────
+const phaseOverlay = document.getElementById('phase-overlay');
+const phaseBadge   = document.getElementById('phase-badge');
+const phaseNum     = phaseBadge.querySelector('.phase-number');
+const phaseTitle   = phaseBadge.querySelector('.phase-title');
+
+function setPhase(num, title) {
+  phaseNum.textContent   = typeof num === 'number' ? String(num).padStart(2, '0') : num;
+  phaseTitle.textContent = title;
+}
+
+// ── Master construction timeline ──────────────────────────────
+const tl = gsap.timeline({
+  scrollTrigger: {
+    trigger: '#construction-section',
+    start: 'top top',
+    end: 'bottom bottom',
+    scrub: 1.2,
+    onEnter: () => phaseOverlay.classList.add('visible'),
+    onLeave: () => phaseOverlay.classList.remove('visible'),
+    onEnterBack: () => phaseOverlay.classList.add('visible'),
+    onLeaveBack: () => phaseOverlay.classList.remove('visible'),
+  }
+});
+
+// ── Phase 1: Foundation (0 – 0.18) ────────────────────────────
+tl.call(() => setPhase(1, 'Laying the Foundation'), [], 0);
+
+// Camera: drop from above to 3/4 angle
+tl.to(camera.position, { x: 18, y: 16, z: 18, duration: 0.18, ease: 'power2.inOut' }, 0);
+tl.to(cameraTarget, { x: 0, y: 0.5, z: 0, duration: 0.18 }, 0);
+
