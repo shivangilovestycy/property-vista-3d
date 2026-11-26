@@ -610,3 +610,58 @@ Object.values(parts).forEach(p => houseGroup.add(p.group));
 
   // Kitchen counter (back-left area)
   const kitchenGroup = new THREE.Group();
+  const counterMat = new THREE.MeshStandardMaterial({ color: 0xE8E0D4, roughness: 0.5, metalness: 0.1 });
+  const cabinetMat = new THREE.MeshStandardMaterial({ color: C.cafe, roughness: 0.7 });
+
+  const counter = boxCentered(2.5, 0.08, 0.6, counterMat);
+  counter.position.set(0, 0.9, 0);
+  kitchenGroup.add(counter);
+  const cabinet = boxCentered(2.5, 0.85, 0.55, cabinetMat);
+  cabinet.position.set(0, 0.425, 0);
+  kitchenGroup.add(cabinet);
+  // Sink (small recessed box)
+  const sink = boxCentered(0.4, 0.04, 0.35, new THREE.MeshStandardMaterial({ color: 0xC0C0C0, metalness: 0.6, roughness: 0.3 }));
+  sink.position.set(0.5, 0.95, 0);
+  kitchenGroup.add(sink);
+
+  kitchenGroup.position.set(-4, baseY, -2.5);
+  kitchenGroup.rotation.y = Math.PI / 2;
+  kitchenGroup.scale.set(0, 0, 0);
+  g.group.add(kitchenGroup);
+  g.items.kitchen = kitchenGroup;
+
+  // Dining table (center area)
+  const diningGroup = new THREE.Group();
+  const tableMat = new THREE.MeshStandardMaterial({ color: C.wood, roughness: 0.6 });
+  const tableTop = boxCentered(1.4, 0.06, 0.8, tableMat);
+  tableTop.position.set(0, 0.75, 0);
+  diningGroup.add(tableTop);
+  // Legs
+  for (const [lx, lz] of [[-0.6, -0.3], [0.6, -0.3], [-0.6, 0.3], [0.6, 0.3]]) {
+    const leg = boxCentered(0.06, 0.74, 0.06, tableMat);
+    leg.position.set(lx, 0.37, lz);
+    diningGroup.add(leg);
+  }
+  // Chairs
+  const chairMat = new THREE.MeshStandardMaterial({ color: C.cafe, roughness: 0.75 });
+  for (const [cx, cz, cr] of [[-0.8, 0, Math.PI / 2], [0.8, 0, -Math.PI / 2], [0, -0.6, 0], [0, 0.6, Math.PI]]) {
+    const chairSeat = boxCentered(0.4, 0.04, 0.4, chairMat);
+    chairSeat.position.set(cx, 0.45, cz);
+    diningGroup.add(chairSeat);
+    const chairBack = boxCentered(0.4, 0.4, 0.04, chairMat);
+    chairBack.position.set(
+      cx + Math.sin(cr) * -0.18,
+      0.69,
+      cz + Math.cos(cr) * -0.18
+    );
+    chairBack.rotation.y = cr;
+    diningGroup.add(chairBack);
+  }
+
+  diningGroup.position.set(-1.5, baseY, 0.5);
+  diningGroup.scale.set(0, 0, 0);
+  g.group.add(diningGroup);
+  g.items.dining = diningGroup;
+
+  // Bathroom fixtures (back-right corner)
+  const bathGroup = new THREE.Group();
