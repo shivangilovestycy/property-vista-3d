@@ -53,3 +53,59 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type    = THREE.PCFSoftShadowMap;
 renderer.toneMapping       = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.1;
+renderer.outputColorSpace  = THREE.SRGBColorSpace;
+
+// --- Camera ---
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.5, 200);
+camera.position.set(0, 30, 1);
+const cameraTarget = new THREE.Vector3(0, 0, 0);
+
+// --- Sky Gradient ---
+scene.background = new THREE.Color(C.sky1);
+scene.fog = new THREE.FogExp2(C.sky1, 0.012);
+
+// --- Lights ---
+const ambient = new THREE.AmbientLight(0xffffff, 0.55);
+scene.add(ambient);
+
+const sun = new THREE.DirectionalLight(0xFFF5E0, 1.6);
+sun.position.set(15, 25, 10);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left   = -20;
+sun.shadow.camera.right  =  20;
+sun.shadow.camera.top    =  20;
+sun.shadow.camera.bottom = -20;
+sun.shadow.camera.near   = 1;
+sun.shadow.camera.far    = 60;
+sun.shadow.bias          = -0.0004;
+sun.shadow.normalBias    = 0.02;
+scene.add(sun);
+
+const fill = new THREE.DirectionalLight(0xC5D8F0, 0.4);
+fill.position.set(-10, 10, -8);
+scene.add(fill);
+
+const hemi = new THREE.HemisphereLight(0x87CEEB, 0x556B2F, 0.35);
+scene.add(hemi);
+
+
+/* ═══════════════════════════════════════════════════════════════
+ * PROCEDURAL TEXTURES
+ * ═══════════════════════════════════════════════════════════════ */
+function createBrickTexture() {
+  const cv = document.createElement('canvas');
+  cv.width = 512; cv.height = 256;
+  const ctx = cv.getContext('2d');
+  const mortar = '#C8BFA9';
+  const brickBase = [181, 101, 29];
+  const bW = 64, bH = 32, m = 3;
+
+  ctx.fillStyle = mortar;
+  ctx.fillRect(0, 0, cv.width, cv.height);
+
+  for (let row = 0; row < cv.height / bH; row++) {
+    const off = (row % 2) * (bW / 2);
+    for (let col = -1; col <= cv.width / bW + 1; col++) {
+      const x = col * bW + off + m / 2;
+      const y = row * bH + m / 2;
