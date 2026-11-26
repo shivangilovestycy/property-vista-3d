@@ -220,3 +220,59 @@ const parts = {
   roof:       { group: new THREE.Group(), meshes: [] },
   interior:   { group: new THREE.Group(), meshes: [] },
   furniture:  { group: new THREE.Group(), items: {} },
+};
+Object.values(parts).forEach(p => houseGroup.add(p.group));
+
+
+/* ── 1. Foundation ──────────────────────────────────────────── */
+(function buildFoundation() {
+  const g = parts.foundation;
+
+  // Main slab
+  const slab = box(H.w + H.foundExtra, H.foundH, H.d + H.foundExtra, matConcrete);
+  slab.position.set(0, 0, 0);
+  g.group.add(slab);
+  g.meshes.push(slab);
+
+  // Foundation brick courses (3 rows around perimeter)
+  const brickW = 0.8, brickH = 0.2, brickD = 0.3;
+  const rows = 3;
+  const hw = H.w / 2 + 0.1, hd = H.d / 2 + 0.1;
+
+  for (let row = 0; row < rows; row++) {
+    const y = H.foundH + row * brickH;
+    const offset = (row % 2) * (brickW / 2);
+
+    // Front & back
+    for (let x = -hw; x < hw; x += brickW) {
+      const fbrick1 = box(brickW - 0.04, brickH, brickD, matBrick, false);
+      fbrick1.position.set(x + offset + brickW / 2, y, hd);
+      g.group.add(fbrick1); g.meshes.push(fbrick1);
+
+      const fbrick2 = box(brickW - 0.04, brickH, brickD, matBrick, false);
+      fbrick2.position.set(x + offset + brickW / 2, y, -hd);
+      g.group.add(fbrick2); g.meshes.push(fbrick2);
+    }
+    // Left & right (shorter to avoid corners overlap)
+    for (let z = -hd + brickD; z < hd - brickD; z += brickW) {
+      const sbrick1 = box(brickD, brickH, brickW - 0.04, matBrick, false);
+      sbrick1.position.set(-hw, y, z + offset + brickW / 2);
+      g.group.add(sbrick1); g.meshes.push(sbrick1);
+
+      const sbrick2 = box(brickD, brickH, brickW - 0.04, matBrick, false);
+      sbrick2.position.set(hw, y, z + offset + brickW / 2);
+      g.group.add(sbrick2); g.meshes.push(sbrick2);
+    }
+  }
+
+  // Steps at front door
+  for (let i = 0; i < 3; i++) {
+    const step = box(2.0 + i * 0.3, 0.12, 0.35, matSteps);
+    step.position.set(0, i * 0.12, H.d / 2 + 0.5 + i * 0.35);
+    g.group.add(step); g.meshes.push(step);
+  }
+
+  // Start invisible
+  g.meshes.forEach(m => { m.scale.set(0, 0, 0); });
+})();
+
