@@ -721,3 +721,59 @@ tl.call(() => setPhase(1, 'Laying the Foundation'), [], 0);
 tl.to(camera.position, { x: 18, y: 16, z: 18, duration: 0.18, ease: 'power2.inOut' }, 0);
 tl.to(cameraTarget, { x: 0, y: 0.5, z: 0, duration: 0.18 }, 0);
 
+// Foundation slab
+tl.to(parts.foundation.meshes[0].scale, { x: 1, y: 1, z: 1, duration: 0.03, ease: 'back.out(1.4)' }, 0.01);
+
+// Foundation bricks stagger
+const foundBricks = parts.foundation.meshes.slice(1);
+tl.to(foundBricks.map(m => m.scale), {
+  x: 1, y: 1, z: 1,
+  duration: 0.01,
+  stagger: { each: 0.0003, from: 'start' },
+  ease: 'back.out(1.2)',
+}, 0.04);
+
+// ── Phase 2: Walls (0.18 – 0.40) ─────────────────────────────
+tl.call(() => setPhase(2, 'Building the Walls'), [], 0.18);
+
+// Camera: move to closer 3/4
+tl.to(camera.position, { x: 14, y: 10, z: 16, duration: 0.22, ease: 'power2.inOut' }, 0.18);
+tl.to(cameraTarget, { x: 0, y: 2, z: 0, duration: 0.22 }, 0.18);
+
+// Walls grow up with stagger
+parts.walls.meshes.forEach((wall, i) => {
+  tl.to(wall.scale, { y: 1, duration: 0.04, ease: 'power3.out' }, 0.20 + i * 0.03);
+});
+
+// ── Phase 3: Doors (0.40 – 0.55) ─────────────────────────────
+tl.call(() => setPhase(3, 'Installing Doors'), [], 0.40);
+
+// Camera: eye-level front view
+tl.to(camera.position, { x: 2, y: 3.5, z: 15, duration: 0.15, ease: 'power2.inOut' }, 0.40);
+tl.to(cameraTarget, { x: 0, y: 2, z: 4, duration: 0.15 }, 0.40);
+
+// Door frame appears
+tl.to(parts.doors.meshes[0].scale, { x: 1, y: 1, z: 1, duration: 0.03, ease: 'back.out(1.5)' }, 0.44);
+// Door panel appears and swings slightly
+tl.to(parts.doors.meshes[1].scale, { x: 1, y: 1, z: 1, duration: 0.04, ease: 'power2.out' }, 0.46);
+tl.to(parts.doors.meshes[1].rotation, { y: -0.3, duration: 0.04, ease: 'power2.out' }, 0.48);
+// Door knob
+tl.to(parts.doors.meshes[2].scale, { x: 1, y: 1, z: 1, duration: 0.02 }, 0.49);
+
+// ── Phase 4: Windows (0.55 – 0.72) ───────────────────────────
+tl.call(() => setPhase(4, 'Adding Windows'), [], 0.55);
+
+// Camera: orbit to side
+tl.to(camera.position, { x: -16, y: 7, z: 10, duration: 0.17, ease: 'power2.inOut' }, 0.55);
+tl.to(cameraTarget, { x: -3, y: 2.5, z: 0, duration: 0.17 }, 0.55);
+
+// Windows pop in
+parts.windows.meshes.forEach((win, i) => {
+  tl.to(win.scale, { x: 1, y: 1, z: 1, duration: 0.02, ease: 'back.out(2)' }, 0.58 + i * 0.015);
+});
+
+// ── Phase 5: Paint (0.72 – 0.88) ─────────────────────────────
+tl.call(() => setPhase(5, 'Applying the Paint'), [], 0.72);
+
+// Camera: pull back for full view
+tl.to(camera.position, { x: 18, y: 12, z: 18, duration: 0.16, ease: 'power2.inOut' }, 0.72);
