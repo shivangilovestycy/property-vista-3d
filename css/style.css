@@ -432,3 +432,51 @@ ul { list-style: none; }
   font-weight: 500;
   color: var(--text-primary);
   cursor: pointer;
+  transition: all 0.25s ease;
+  background: var(--white);
+  text-align: left;
+  font-family: var(--font-body);
+}
+.quiz-option:hover {
+  border-color: var(--cafe);
+  background: #FFF8F0;
+  transform: translateX(4px);
+}
+.quiz-option.selected {
+  border-color: var(--royal-blue);
+  background: rgba(65,105,225,0.06);
+  color: var(--royal-blue);
+  font-weight: 600;
+}
+
+.quiz-progress {
+  display: flex; gap: 6px;
+  margin-bottom: 28px;
+}
+.quiz-progress-dot {
+  width: 32px; height: 3px;
+  border-radius: 3px;
+  background: #E8E4DF;
+  transition: background 0.3s ease;
+}
+.quiz-progress-dot.active {
+  background: var(--royal-blue);
+}
+.quiz-progress-dot.completed {
+  background: var(--salmon);
+}
+
+/* Quiz Results */
+.quiz-results {
+  padding-top: 20px;
+}
+.quiz-results h3 {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+}
+.quiz-results ul {
+  margin-bottom: 24px;
+}
+.quiz-results li {
+  padding: 12px 0;
