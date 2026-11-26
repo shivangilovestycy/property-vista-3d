@@ -164,3 +164,59 @@ const matRoof = new THREE.MeshStandardMaterial({ color: C.slate, roughness: 0.75
 const matGrass = new THREE.MeshStandardMaterial({ map: grassTex, roughness: 0.95 });
 const matInterior = new THREE.MeshStandardMaterial({ color: C.interior, roughness: 0.8 });
 const matFloor = new THREE.MeshStandardMaterial({ color: 0xD2B48C, roughness: 0.75 });
+const matSteps = new THREE.MeshStandardMaterial({ color: 0xB8AFA0, roughness: 0.8 });
+
+
+/* ═══════════════════════════════════════════════════════════════
+ * HELPER — create box mesh with bottom-pivot
+ * ═══════════════════════════════════════════════════════════════ */
+function box(w, h, d, mat, castShadow = true) {
+  const g = new THREE.BoxGeometry(w, h, d);
+  g.translate(0, h / 2, 0);            // pivot at bottom
+  const m = new THREE.Mesh(g, mat);
+  m.castShadow = castShadow;
+  m.receiveShadow = true;
+  return m;
+}
+
+function boxCentered(w, h, d, mat) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.castShadow = true;
+  m.receiveShadow = true;
+  return m;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+ * GROUND
+ * ═══════════════════════════════════════════════════════════════ */
+const groundGeo = new THREE.PlaneGeometry(80, 80);
+const ground = new THREE.Mesh(groundGeo, matGrass);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+// Driveway / path
+const pathGeo = new THREE.PlaneGeometry(3, 12);
+const pathMat = new THREE.MeshStandardMaterial({ color: 0xA89888, roughness: 0.9 });
+const path = new THREE.Mesh(pathGeo, pathMat);
+path.rotation.x = -Math.PI / 2;
+path.position.set(0, 0.01, H.d / 2 + 6);
+path.receiveShadow = true;
+scene.add(path);
+
+
+/* ═══════════════════════════════════════════════════════════════
+ * HOUSE GROUP — all parts stored for animation
+ * ═══════════════════════════════════════════════════════════════ */
+const houseGroup = new THREE.Group();
+scene.add(houseGroup);
+
+const parts = {
+  foundation: { group: new THREE.Group(), meshes: [] },
+  walls:      { group: new THREE.Group(), meshes: [], materials: [] },
+  doors:      { group: new THREE.Group(), meshes: [] },
+  windows:    { group: new THREE.Group(), meshes: [] },
+  roof:       { group: new THREE.Group(), meshes: [] },
+  interior:   { group: new THREE.Group(), meshes: [] },
+  furniture:  { group: new THREE.Group(), items: {} },
