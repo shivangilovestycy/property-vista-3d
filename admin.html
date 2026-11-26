@@ -119,3 +119,34 @@
       letter-spacing: 1.5px;
       text-transform: uppercase;
       cursor: pointer;
+      transition: background 0.25s;
+    }
+    .clear-btn:hover { background: #E06050; }
+
+    @media (max-width: 768px) {
+      body { padding: 24px; }
+      .admin-header h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="admin-header">
+    <h1>Quiz Responses Dashboard</h1>
+    <a href="index.html">← Back to Website</a>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div id="table-container"></div>
+
+  <script>
+    const QUIZ_STORAGE_KEY = 'propertyvista-quiz-responses';
+
+    function render() {
+      const responses = JSON.parse(localStorage.getItem(QUIZ_STORAGE_KEY) || '[]');
+      const statsEl = document.getElementById('stats');
+      const tableEl = document.getElementById('table-container');
+
+      // Stats
+      statsEl.innerHTML = `
