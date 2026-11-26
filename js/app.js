@@ -331,3 +331,59 @@ Object.values(parts).forEach(p => houseGroup.add(p.group));
 /* ── 3. Doors ───────────────────────────────────────────────── */
 (function buildDoors() {
   const g = parts.doors;
+  const hd = H.d / 2;
+  const baseY = H.foundH + 0.6;
+
+  // Door frame
+  const frameT = 0.08, frameW = 0.12;
+  const frameGroup = new THREE.Group();
+
+  // Left jamb
+  const lj = boxCentered(frameW, H.doorH, frameT, matWoodDark);
+  lj.position.set(-H.doorW / 2, baseY + H.doorH / 2, hd + H.wallT / 2 + 0.01);
+  frameGroup.add(lj);
+
+  // Right jamb
+  const rj = boxCentered(frameW, H.doorH, frameT, matWoodDark);
+  rj.position.set(H.doorW / 2, baseY + H.doorH / 2, hd + H.wallT / 2 + 0.01);
+  frameGroup.add(rj);
+
+  // Header
+  const hdr = boxCentered(H.doorW + frameW * 2, frameW, frameT, matWoodDark);
+  hdr.position.set(0, baseY + H.doorH + frameW / 2, hd + H.wallT / 2 + 0.01);
+  frameGroup.add(hdr);
+
+  g.group.add(frameGroup);
+  g.meshes.push(frameGroup);
+
+  // Door panel (hinged left)
+  const doorPanel = box(H.doorW - 0.05, H.doorH - 0.05, 0.06, matWood);
+  doorPanel.position.set(-H.doorW / 2 + 0.025, baseY, hd + H.wallT / 2 + 0.01);
+  // Shift geometry pivot to left edge for swing
+  doorPanel.geometry.translate(H.doorW / 2 - 0.05, 0, 0);
+  g.group.add(doorPanel);
+  g.meshes.push(doorPanel);
+
+  // Door knob
+  const knobGeo = new THREE.SphereGeometry(0.04, 12, 12);
+  const knobMat = new THREE.MeshStandardMaterial({ color: 0xD4AF37, metalness: 0.8, roughness: 0.2 });
+  const knob = new THREE.Mesh(knobGeo, knobMat);
+  knob.position.set(H.doorW / 2 - 0.15, baseY + H.doorH / 2, hd + H.wallT / 2 + 0.07);
+  g.group.add(knob);
+  g.meshes.push(knob);
+
+  // Start invisible
+  g.meshes.forEach(m => {
+    if (m.scale) m.scale.set(0, 0, 0);
+    if (m.material) m.material.transparent = true;
+  });
+})();
+
+
+/* ── 4. Windows ─────────────────────────────────────────────── */
+(function buildWindows() {
+  const g = parts.windows;
+  const hw = H.w / 2, hd = H.d / 2;
+  const baseY = H.foundH + 0.6;
+
+  function createWindow(px, py, pz, rotY) {
