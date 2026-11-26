@@ -46,3 +46,51 @@ ul { list-style: none; }
   position: fixed; inset: 0;
   z-index: 9999;
   background: var(--black);
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+#loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.loader-inner { text-align: center; }
+
+.loader-bar {
+  width: 200px; height: 3px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.loader-fill {
+  width: 0%; height: 100%;
+  background: var(--salmon);
+  border-radius: 3px;
+  animation: loaderGrow 2s ease-in-out forwards;
+}
+@keyframes loaderGrow { to { width: 100%; } }
+
+.loader-text {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* ── 3D Canvas ──────────────────────────────────────────────── */
+#three-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  z-index: 0;
+  transition: width var(--transition);
+}
+#three-canvas.split-view {
+  width: 55vw;
+}
+
+/* ── Phase Overlay ──────────────────────────────────────────── */
+#phase-overlay {
+  position: fixed;
+  bottom: 48px; left: 48px;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
